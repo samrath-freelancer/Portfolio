@@ -59,7 +59,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <LinkButton href="/contact" size="sm" className="hidden rounded-full md:inline-flex">
-            Let&apos;s talk
+            Get a free quote
           </LinkButton>
 
           <Sheet>
@@ -80,7 +80,7 @@ export function Navbar() {
                 ))}
                 <SheetClose key="contact">
                   <LinkButton href="/contact" className="mt-4 rounded-full w-full justify-center">
-                    Let&apos;s talk
+                    Get a free quote
                   </LinkButton>
                 </SheetClose>
               </div>
