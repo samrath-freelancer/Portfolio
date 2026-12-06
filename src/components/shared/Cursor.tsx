@@ -1,75 +1,93 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { useEffect } from "react";
 
 export function CustomCursor() {
-  const [visible, setVisible] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const hasMoved = useRef(false);
-  const isHovering = useRef(false);
-  const pointerX = useMotionValue(-100);
-  const pointerY = useMotionValue(-100);
-  const x = useSpring(pointerX, { stiffness: 700, damping: 48, mass: 0.25 });
-  const y = useSpring(pointerY, { stiffness: 700, damping: 48, mass: 0.25 });
-
   useEffect(() => {
-    const isInteractive = (target: EventTarget | null) =>
-      target instanceof Element &&
-      !!target.closest("a, button, [role='button'], input, select, textarea, label");
+    if (typeof document === "undefined" || typeof window === "undefined") return;
 
-    const handlePointerMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
-      pointerX.set(event.clientX);
-      pointerY.set(event.clientY);
-      if (!hasMoved.current) {
-        hasMoved.current = true;
-        setVisible(true);
+    const dot = document.createElement("div");
+    const outline = document.createElement("div");
+
+    dot.className = "cursor-dot";
+    outline.className = "cursor-outline";
+
+    document.body.appendChild(dot);
+    document.body.appendChild(outline);
+    document.body.style.cursor = "none";
+
+    let mouseX = 0;
+    let mouseY = 0;
+    let outlineX = 0;
+    let outlineY = 0;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    };
+
+    const animate = () => {
+      if (dot) {
+        dot.style.left = `${mouseX}px`;
+        dot.style.top = `${mouseY}px`;
+      }
+
+      outlineX += (mouseX - outlineX) * 0.15;
+      outlineY += (mouseY - outlineY) * 0.15;
+
+      if (outline) {
+        outline.style.left = `${outlineX}px`;
+        outline.style.top = `${outlineY}px`;
+      }
+
+      requestAnimationFrame(animate);
+    };
+
+    document.addEventListener("mousemove", handleMouseMove);
+    animate();
+
+    const handleMouseOver = (e: Event) => {
+      const target = e.target as HTMLElement;
+      if (target.closest("a, button, [role='button'], input, select, textarea, label")) {
+        outline.classList.add("hovered");
+        dot.style.transform = "scale(2)";
+        dot.style.backgroundColor = "oklch(var(--accent-foreground))";
       }
     };
 
-    const handlePointerOver = (event: PointerEvent) => {
-      const next = isInteractive(event.target);
-      if (next !== isHovering.current) {
-        isHovering.current = next;
-        setHovered(next);
-      }
+    const handleMouseOut = () => {
+      outline.classList.remove("hovered");
+      dot.style.transform = "scale(1)";
+      dot.style.backgroundColor = "oklch(var(--accent))";
     };
 
-    const handlePointerOut = (event: PointerEvent) => {
-      if (!isInteractive(event.target) || isInteractive(event.relatedTarget)) return;
-      isHovering.current = false;
-      setHovered(false);
+    document.addEventListener("mouseover", handleMouseOver, true);
+    document.addEventListener("mouseout", handleMouseOut, true);
+
+    const handleMouseDown = () => {
+      dot.style.transform = "scale(1.5)";
+      dot.style.backgroundColor = "oklch(var(--primary))";
     };
 
-    const handlePointerLeave = () => {
-      hasMoved.current = false;
-      isHovering.current = false;
-      setVisible(false);
-      setHovered(false);
+    const handleMouseUp = () => {
+      dot.style.transform = "scale(1)";
+      dot.style.backgroundColor = "oklch(var(--accent))";
     };
 
-    document.addEventListener("pointermove", handlePointerMove, { passive: true });
-    document.addEventListener("pointerover", handlePointerOver);
-    document.addEventListener("pointerout", handlePointerOut);
-    document.documentElement.addEventListener("pointerleave", handlePointerLeave);
+    document.addEventListener("mousedown", handleMouseDown);
+    document.addEventListener("mouseup", handleMouseUp);
 
     return () => {
-      document.removeEventListener("pointermove", handlePointerMove);
-      document.removeEventListener("pointerover", handlePointerOver);
-      document.removeEventListener("pointerout", handlePointerOut);
-      document.documentElement.removeEventListener("pointerleave", handlePointerLeave);
+      document.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseover", handleMouseOver, true);
+      document.removeEventListener("mouseout", handleMouseOut, true);
+      document.removeEventListener("mousedown", handleMouseDown);
+      document.removeEventListener("mouseup", handleMouseUp);
+      document.body.style.cursor = "";
+      if (dot.parentNode) dot.parentNode.removeChild(dot);
+      if (outline.parentNode) outline.parentNode.removeChild(outline);
     };
-  }, [pointerX, pointerY]);
+  }, []);
 
-  return (
-    <motion.div
-      aria-hidden="true"
-      className={`custom-cursor${visible ? " is-visible" : ""}${hovered ? " is-hovered" : ""}`}
-      style={{ left: x, top: y }}
-    >
-      <span className="custom-cursor__ring" />
-      <span className="custom-cursor__dot" />
-    </motion.div>
-  );
+  return null;
 }
