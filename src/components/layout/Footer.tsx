@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { GitBranch, X, Mail } from "lucide-react";
 import { siteConfig } from "@/data/site";
@@ -21,19 +23,38 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col gap-4 border-t border-[var(--border)]/70 pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} {siteConfig.name}. All rights reserved.</p>
-          <div className="flex gap-6">
-            <Link href="/" className="hover:text-foreground">
-              Home
-            </Link>
-            <Link href="/templates" className="hover:text-foreground">
-              Templates
-            </Link>
-            <Link href="/about" className="hover:text-foreground">
-              About
-            </Link>
-            <Link href="/contact" className="hover:text-foreground">
-              Contact
-            </Link>
+          <div className="flex gap-8">
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link href="/" className="hover:text-foreground">
+                Home
+              </Link>
+              <Link href="/services" className="hover:text-foreground">
+                Services
+              </Link>
+              <Link href="/work" className="hover:text-foreground">
+                Work
+              </Link>
+              <Link href="/pricing" className="hover:text-foreground">
+                Pricing
+              </Link>
+              <Link href="/process" className="hover:text-foreground">
+                Process
+              </Link>
+              <Link href="/about" className="hover:text-foreground">
+                About
+              </Link>
+              <Link href="/contact" className="hover:text-foreground">
+                Contact
+              </Link>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link href="/privacy" className="hover:text-foreground">
+                Privacy
+              </Link>
+              <Link href="/terms" className="hover:text-foreground">
+                Terms
+              </Link>
+            </div>
           </div>
         </div>
       </div>

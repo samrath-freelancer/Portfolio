@@ -4,9 +4,11 @@ import "./globals.css";
 
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { CustomCursor } from "@/components/shared/Cursor";
+import { FloatingActions } from "@/components/shared/FloatingActions";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Toaster } from "@/components/layout/Toaster";
+import { CommandMenu } from "@/components/shared/CommandMenu";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,26 +23,34 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: {
     template: "%s | Santhosh K",
-    default: "Santhosh K — Student Freelance Web Designer",
+    default: "Santhosh K — Freelance Web Designer for Small Businesses",
   },
   description:
-    "Student freelance web designer building clean, simple websites for small projects. Available for freelance work.",
-  metadataBase: new URL("https://yourdomain.com"),
+    "I build fast, modern websites for small businesses and creators. Live in 7 days, fixed price. Mobile-first, free revisions.",
+  metadataBase: new URL("https://santhoshk.dev"),
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://yourdomain.com",
-    title: "Santhosh K — Student Freelance Web Designer",
+    url: "https://santhoshk.dev",
+    title: "Santhosh K — Freelance Web Designer for Small Businesses",
     description:
-      "Student freelance web designer building clean, simple websites for small projects.",
+      "I build fast, modern websites for small businesses and creators. Live in 7 days, fixed price.",
     siteName: "Santhosh K",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Santhosh K - Freelance Web Designer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Santhosh K — Student Freelance Web Designer",
+    title: "Santhosh K — Freelance Web Designer for Small Businesses",
     description:
-      "Student freelance web designer building clean, simple websites for small projects.",
-    creator: "@yourusername",
+      "I build fast, modern websites for small businesses and creators.",
+    creator: "@santhoshk_dev",
   },
   robots: { index: true, follow: true },
 };
@@ -62,6 +72,8 @@ export default function RootLayout({
           <Toaster />
           <main className="flex-1">{children}</main>
           <Footer />
+          <FloatingActions />
+          <CommandMenu />
         </ThemeProvider>
       </body>
     </html>
