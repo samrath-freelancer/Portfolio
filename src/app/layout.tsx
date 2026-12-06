@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 export const metadata: Metadata = {
   title: { template: "%s | Santhosh K", default: "Santhosh K — Freelance Web Designer for Small Businesses" },
   description: "I build fast, modern websites for small businesses and creators. Live in 7 days, fixed price. Mobile-first, free revisions.",
-  metadataBase: new URL("https://santhoshk.dev"),
+  metadataBase: new URL("https://samrathfreelancer.netlify.app"),
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     siteName: "Santhosh K",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Santhosh K - Freelance Web Designer" }],
   },
-  twitter: { card: "summary_large_image", title: "Santhosh K — Freelance Web Designer for Small Businesses", description: "I build fast, modern websites for small businesses and creators.", creator: "@santhoshk_dev" },
+  twitter: { card: "summary_large_image", title: "Santhosh K — Freelance Web Designer for Small Businesses", description: "I build fast, modern websites for small businesses and creators.", creator: "" },
   robots: { index: true, follow: true },
 };
 

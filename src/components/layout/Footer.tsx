@@ -18,14 +18,18 @@ export function Footer() {
             <p className="mt-1 text-sm text-muted-foreground">{t(siteConfig.title)}</p>
           </div>
           <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1">
-              <SocialLink href={siteConfig.social.github} label="GitHub" icon={<GitBranch className="size-4" />} />
-              <CopyButton value={siteConfig.social.github} label="GitHub link" />
-            </div>
-            <div className="flex items-center gap-1">
-              <SocialLink href={siteConfig.social.twitter} label="X / Twitter" icon={<X className="size-4" />} />
-              <CopyButton value={siteConfig.social.twitter} label="X profile link" />
-            </div>
+            {siteConfig.social.github && (
+              <div className="flex items-center gap-1">
+                <SocialLink href={siteConfig.social.github} label="GitHub" icon={<GitBranch className="size-4" />} />
+                <CopyButton value={siteConfig.social.github} label="GitHub link" />
+              </div>
+            )}
+            {siteConfig.social.twitter && (
+              <div className="flex items-center gap-1">
+                <SocialLink href={siteConfig.social.twitter} label="X / Twitter" icon={<X className="size-4" />} />
+                <CopyButton value={siteConfig.social.twitter} label="X profile link" />
+              </div>
+            )}
             <div className="flex items-center gap-1">
               <SocialLink href={`mailto:${siteConfig.email}`} label="Email" icon={<Mail className="size-4" />} />
               <CopyButton value={siteConfig.email} label="email address" />

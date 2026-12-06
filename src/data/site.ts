@@ -12,9 +12,9 @@ export const siteConfig = {
   calLink: "https://calendly.com/santhoshk/15min",
   resumeUrl: "/resume.pdf",
   social: {
-    github: "https://github.com/santhoshk",
-    linkedin: "https://linkedin.com/in/santhoshk",
-    twitter: "https://x.com/santhoshk_dev",
+    github: "",
+    linkedin: "",
+    twitter: "",
     calendly: "https://calendly.com/santhoshk/15min",
   },
   nav: [

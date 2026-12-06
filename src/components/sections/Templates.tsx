@@ -35,7 +35,7 @@ export function Templates() {
                 <div className="relative h-[500px] bg-muted/30 gradient-border flex items-center justify-center overflow-hidden">
                   <Image
                     src={templates[0].image}
-                    alt={templates[0].title}
+                    alt={t(templates[0].title)}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover group-hover:scale-110 transition-transform duration-1000 ease-out"
@@ -49,12 +49,20 @@ export function Templates() {
                 <div className="p-8 flex-1 flex flex-col">
                   <h3 className="text-3xl font-bold text-foreground tracking-tight mb-4">{t(templates[0].title)}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-8 flex-1">{t(templates[0].description)}</p>
-                  <LinkButton
-                    href="/contact"
-                    className="w-full inline-flex items-center justify-center rounded-xl border border-[var(--border)] px-6 py-4 text-sm font-medium transition-all duration-300 hover:bg-accent hover:text-accent hover:border-accent hover:shadow-lg hover:shadow-accent/10 group-hover:scale-[1.02]"
-                  >
-                    {t("Use this template")} <span className="ml-2 text-xs">→</span>
-                  </LinkButton>
+                  <div className="flex flex-col gap-3">
+                    <LinkButton
+                      href={`/templates/${templates[0].slug}`}
+                      className="w-full inline-flex items-center justify-center rounded-xl border border-[var(--border)] px-6 py-4 text-sm font-medium transition-all duration-300 hover:bg-accent hover:text-accent hover:border-accent hover:shadow-lg hover:shadow-accent/10 group-hover:scale-[1.02]"
+                    >
+                      {t("View demo")} <span className="ml-2 text-xs">→</span>
+                    </LinkButton>
+                    <LinkButton
+                      href="/contact"
+                      className="w-full inline-flex items-center justify-center rounded-xl border border-[var(--border)] px-6 py-4 text-sm font-medium transition-all duration-300 hover:bg-accent hover:text-accent hover:border-accent hover:shadow-lg hover:shadow-accent/10 group-hover:scale-[1.02]"
+                    >
+                      {t("Use this template")} <span className="ml-2 text-xs">→</span>
+                    </LinkButton>
+                  </div>
                 </div>
               </article>
             </div>
@@ -80,12 +88,20 @@ export function Templates() {
                     <div className="p-6 flex-1 flex flex-col">
                       <h3 className="text-xl font-bold text-foreground tracking-tight mb-3">{t(template.title)}</h3>
                       <p className="text-sm text-muted-foreground leading-relaxed mb-6 flex-1">{t(template.description)}</p>
-                      <Link
-                        href="/contact"
-                        className="inline-flex items-center justify-center w-full rounded-xl border border-[var(--border)] px-4 py-3 text-xs font-medium transition-all duration-300 hover:bg-accent hover:text-accent hover:border-accent"
-                      >
-                        {t("Use this template")} <span className="ml-1 text-[10px]">→</span>
-                      </Link>
+                      <div className="flex flex-col gap-3">
+                        <Link
+                          href={`/templates/${template.slug}`}
+                          className="inline-flex items-center justify-center w-full rounded-xl border border-[var(--border)] px-4 py-3 text-xs font-medium transition-all duration-300 hover:bg-accent hover:text-accent hover:border-accent"
+                        >
+                          {t("View demo")} <span className="ml-1 text-[10px]">→</span>
+                        </Link>
+                        <LinkButton
+                          href="/contact"
+                          className="inline-flex items-center justify-center w-full rounded-xl border border-[var(--border)] px-4 py-3 text-xs font-medium transition-all duration-300 hover:bg-accent hover:text-accent hover:border-accent"
+                        >
+                          {t("Use this template")} <span className="ml-1 text-[10px]">→</span>
+                        </LinkButton>
+                      </div>
                     </div>
                   </article>
                 </div>
