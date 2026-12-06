@@ -7,6 +7,7 @@ type SectionHeadingProps = {
   align?: "left" | "center";
   className?: string;
   gradientTitle?: boolean;
+  headingLevel?: 1 | 2;
 };
 
 export function SectionHeading({
@@ -16,8 +17,10 @@ export function SectionHeading({
   align = "left",
   className = "",
   gradientTitle = true,
+  headingLevel = 2,
 }: SectionHeadingProps) {
   const alignCls = align === "center" ? "text-center mx-auto" : "text-left";
+  const Heading = headingLevel === 1 ? "h1" : "h2";
   return (
     <div className={`max-w-2xl ${alignCls} ${className}`}>
       {eyebrow && (
@@ -26,9 +29,9 @@ export function SectionHeading({
           {eyebrow}
         </p>
       )}
-      <h2 className={`text-4xl font-bold leading-[1.05] tracking-tighter sm:text-5xl lg:text-6xl ${gradientTitle ? "gradient-animated text-shadow" : "text-foreground"}`}>
+      <Heading className={`text-4xl font-bold leading-[1.05] tracking-tighter sm:text-5xl lg:text-6xl ${gradientTitle ? "gradient-animated text-shadow" : "text-foreground"}`}>
         {title}
-      </h2>
+      </Heading>
       {description && (
         <p className="mt-6 text-lg leading-relaxed text-muted-foreground sm:text-xl max-w-[45rem] mx-auto">{description}</p>
       )}

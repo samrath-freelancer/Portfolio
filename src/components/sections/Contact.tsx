@@ -97,12 +97,16 @@ export function Contact() {
 
             <Reveal delay={0.2}>
               <div className="mt-16 flex flex-wrap gap-3">
-                <LinkButton href={siteConfig.social.github} variant="ghost" size="icon" className="rounded-full" target="_blank">
-                  <span className="size-5">🐙</span>
-                </LinkButton>
-                <LinkButton href={siteConfig.social.linkedin} variant="ghost" size="icon" className="rounded-full" target="_blank">
-                  <span className="size-5">💼</span>
-                </LinkButton>
+                {siteConfig.social.github && (
+                  <LinkButton href={siteConfig.social.github} variant="ghost" size="icon" className="rounded-full" target="_blank">
+                    <span className="size-5">🐙</span>
+                  </LinkButton>
+                )}
+                {siteConfig.social.linkedin && (
+                  <LinkButton href={siteConfig.social.linkedin} variant="ghost" size="icon" className="rounded-full" target="_blank">
+                    <span className="size-5">💼</span>
+                  </LinkButton>
+                )}
                 {siteConfig.whatsapp && (
                   <LinkButton href={`https://wa.me/${siteConfig.whatsapp.replace(/\D/g, "")}`} variant="ghost" size="icon" className="rounded-full" target="_blank">
                     <span className="size-5">💬</span>

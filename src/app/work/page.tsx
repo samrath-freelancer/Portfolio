@@ -38,6 +38,7 @@ export default function WorkPage() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6 text-center">
             <Reveal>
               <SectionHeading
+                headingLevel={1}
                 eyebrow={t("Concept demos")}
                 title={t("Website design explorations")}
                 description={t("Illustrative concepts to show layout and interaction ideas. These are not client projects or live business websites.")}

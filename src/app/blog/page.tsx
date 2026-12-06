@@ -29,6 +29,7 @@ export default function BlogPage() {
         <Reveal>
           <div className="text-center">
             <SectionHeading
+              headingLevel={1}
               eyebrow={t("Notes")}
               title={<>{t("Ideas for")} <span className="gradient-animated">{t("better websites")}</span></>}
               description={t("Practical notes on website scope, process, and making useful choices for a small business.")}

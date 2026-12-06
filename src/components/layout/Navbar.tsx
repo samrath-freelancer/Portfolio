@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import { motion } from "framer-motion";
 import { LinkButton } from "@/components/shared/LinkButton";
+import { CommandMenu } from "@/components/shared/CommandMenu";
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import { siteConfig } from "@/data/site";
 import { LanguageToggle } from "./LanguageToggle";
@@ -50,6 +51,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <LanguageToggle />
+          <CommandMenu />
           <span
             title={t(siteConfig.availability)}
             className="hidden items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400 xl:inline-flex"

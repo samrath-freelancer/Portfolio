@@ -22,6 +22,7 @@ export function Templates() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal>
           <SectionHeading
+            headingLevel={1}
             eyebrow={t("Templates")}
             title={<>{t("Website")} <span className="gradient-animated">{t("templates")}</span></>}
             description={t("Simple, clean website templates I can build for you. Image + text focused — fast and focused.")}

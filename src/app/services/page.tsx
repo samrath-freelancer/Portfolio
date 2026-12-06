@@ -1,14 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Reveal } from "@/components/shared/Reveal";
 import { RevealStagger } from "@/components/shared/Reveal";
 import { services } from "@/data/site";
 import { packages } from "@/data/site";
+import { getPackageContactHref } from "@/lib/contact-links";
 import { useLanguage } from "@/components/layout/LanguageProvider";
 
 export default function ServicesPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <>
@@ -16,6 +18,7 @@ export default function ServicesPage() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6 text-center">
             <Reveal>
               <SectionHeading
+                headingLevel={1}
                 eyebrow={t("Services")}
                 title={t("Choose the right fit")}
                 description={t("Simple, fixed-price packages for small businesses and creators.")}
@@ -48,11 +51,12 @@ export default function ServicesPage() {
                         </li>
                       ))}
                     </ul>
-                    <button
+                    <Link
+                      href={getPackageContactHref(pkg, language)}
                       className={`w-full rounded-xl border py-3 text-sm font-medium transition-all duration-300 ${pkg.featured ? "bg-accent text-accent-foreground border-accent hover:bg-accent/90" : "border-[var(--border)] text-foreground hover:bg-accent hover:text-accent-foreground hover:border-accent"}`}
                     >
                       {t(pkg.cta)}
-                    </button>
+                    </Link>
                   </article>
                 </div>
               ))}

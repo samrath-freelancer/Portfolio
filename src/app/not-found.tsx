@@ -10,7 +10,7 @@ export default function NotFound() {
             <LinkButton href="/" variant="default" className="rounded-full px-6 py-3 iron-glow">
               Back home
             </LinkButton>
-            <LinkButton href="#contact" variant="outline" className="rounded-full px-6 py-3 iron-border">
+            <LinkButton href="/contact" variant="outline" className="rounded-full px-6 py-3 iron-border">
               Contact me
             </LinkButton>
           </div>

@@ -4,7 +4,7 @@ export const siteConfig = {
   tagline: "I build fast, modern websites for small businesses and creators.",
   description:
     "I build fast, modern websites for small businesses and creators. Live in 7 days, fixed price. Mobile-first, free revisions, and a website that actually converts.",
-  url: "https://santhoshk.dev",
+  url: "https://samrathfreelancer.netlify.app",
   email: "samrath.freelancer@gmail.com",
   location: "India",
   availability: "Available for new projects",
@@ -166,7 +166,7 @@ export const faq = [
   },
   {
     q: "Do you help with domain and hosting?",
-    a: "Yes. I can help you buy a domain (like santhoshk.dev) and set up hosting on Vercel or Netlify.",
+    a: "Yes. I can help you choose a domain you own and connect it to hosting on Vercel or Netlify.",
   },
   {
     q: "Will I own the website?",

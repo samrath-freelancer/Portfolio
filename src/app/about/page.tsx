@@ -4,6 +4,7 @@ import { Reveal } from "@/components/shared/Reveal";
 import { siteConfig } from "@/data/site";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useLanguage } from "@/components/layout/LanguageProvider";
+import { GitBranch, ExternalLink, Phone } from "lucide-react";
 
 export default function AboutPage() {
   const { t } = useLanguage();
@@ -80,24 +81,28 @@ export default function AboutPage() {
 
                 <Reveal delay={0.3}>
                   <div className="mt-12 flex flex-wrap gap-3">
-                    <a
-                      href={siteConfig.social.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex size-10 items-center justify-center rounded-xl border border-[var(--border)]/60 text-muted-foreground transition-all hover:border-accent/60 hover:text-accent hover:shadow-lg hover:shadow-accent/10"
-                      aria-label="GitHub"
-                    >
-                      <span className="sr-only">GitHub</span>
-                    </a>
-                    <a
-                      href={siteConfig.social.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex size-10 items-center justify-center rounded-xl border border-[var(--border)]/60 text-muted-foreground transition-all hover:border-accent/60 hover:text-accent hover:shadow-lg hover:shadow-accent/10"
-                      aria-label="LinkedIn"
-                    >
-                      <span className="sr-only">LinkedIn</span>
-                    </a>
+                    {siteConfig.social.github && (
+                      <a
+                        href={siteConfig.social.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex size-10 items-center justify-center rounded-xl border border-[var(--border)]/60 text-muted-foreground transition-all hover:border-accent/60 hover:text-accent hover:shadow-lg hover:shadow-accent/10"
+                        aria-label="GitHub"
+                      >
+                        <GitBranch className="size-5" />
+                      </a>
+                    )}
+                    {siteConfig.social.linkedin && (
+                      <a
+                        href={siteConfig.social.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex size-10 items-center justify-center rounded-xl border border-[var(--border)]/60 text-muted-foreground transition-all hover:border-accent/60 hover:text-accent hover:shadow-lg hover:shadow-accent/10"
+                        aria-label="LinkedIn"
+                      >
+                        <ExternalLink className="size-5" />
+                      </a>
+                    )}
                     {siteConfig.whatsapp && (
                       <a
                         href={`https://wa.me/${siteConfig.whatsapp.replace(/\D/g, "")}`}
@@ -106,7 +111,7 @@ export default function AboutPage() {
                         className="flex size-10 items-center justify-center rounded-xl border border-emerald-500/60 bg-emerald-500/10 text-emerald-500 transition-all hover:bg-emerald-500 hover:text-emerald-500 hover:shadow-lg hover:shadow-emerald-500/20"
                         aria-label="WhatsApp"
                       >
-                        <span className="sr-only">WhatsApp</span>
+                        <Phone className="size-5" />
                       </a>
                     )}
                   </div>

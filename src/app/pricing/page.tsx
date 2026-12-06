@@ -17,6 +17,7 @@ export default function PricingPage() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6 text-center">
             <Reveal>
               <SectionHeading
+                headingLevel={1}
                 eyebrow={t("Pricing")}
                 title={t("Simple, fixed pricing")}
                 description={t("No hidden costs. Everything included.")}

@@ -43,6 +43,7 @@ export default function TemplateDetailPage({ params }: { params: { slug: string 
             <div className="lg:col-span-7">
               <Reveal>
                 <SectionHeading
+                  headingLevel={1}
                   eyebrow={t("Template")}
                   title={<>{template.title}</>}
                   description={t(template.description)}

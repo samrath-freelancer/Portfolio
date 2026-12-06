@@ -24,6 +24,7 @@ export default function ContactPage() {
               <div className="lg:col-span-5">
                 <Reveal>
                   <SectionHeading
+                    headingLevel={1}
                     eyebrow={t("Contact")}
                     title={
                       <>
@@ -75,30 +76,32 @@ export default function ContactPage() {
                   </div>
                 </Reveal>
 
-                <Reveal delay={0.2}>
-                  <div className="mt-10 flex flex-wrap gap-3">
-                    {siteConfig.social.github && (
-                      <div className="flex items-center gap-1">
-                        <SocialLink
-                          href={siteConfig.social.github}
-                          label="GitHub"
-                          icon={<GitBranch className="size-5" />}
-                        />
-                        <CopyButton value={siteConfig.social.github} label="GitHub link" />
-                      </div>
-                    )}
-                    {siteConfig.social.linkedin && (
-                      <div className="flex items-center gap-1">
-                        <SocialLink
-                          href={siteConfig.social.linkedin}
-                          label="LinkedIn"
-                          icon={<ExternalLink className="size-5" />}
-                        />
-                        <CopyButton value={siteConfig.social.linkedin} label="LinkedIn link" />
-                      </div>
-                    )}
-                  </div>
-                </Reveal>
+                {(siteConfig.social.github || siteConfig.social.linkedin) && (
+                  <Reveal delay={0.2}>
+                    <div className="mt-10 flex flex-wrap gap-3">
+                      {siteConfig.social.github && (
+                        <div className="flex items-center gap-1">
+                          <SocialLink
+                            href={siteConfig.social.github}
+                            label="GitHub"
+                            icon={<GitBranch className="size-5" />}
+                          />
+                          <CopyButton value={siteConfig.social.github} label="GitHub link" />
+                        </div>
+                      )}
+                      {siteConfig.social.linkedin && (
+                        <div className="flex items-center gap-1">
+                          <SocialLink
+                            href={siteConfig.social.linkedin}
+                            label="LinkedIn"
+                            icon={<ExternalLink className="size-5" />}
+                          />
+                          <CopyButton value={siteConfig.social.linkedin} label="LinkedIn link" />
+                        </div>
+                      )}
+                    </div>
+                  </Reveal>
+                )}
 
               </div>
 

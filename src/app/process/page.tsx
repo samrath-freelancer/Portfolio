@@ -19,6 +19,7 @@ export default function ProcessPage() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <Reveal>
               <SectionHeading
+                headingLevel={1}
                 eyebrow="Process"
                 title={<>{t("How we")} <span className="gradient-animated">{t("work together")}</span></>}
                 description={t("Four simple steps from idea to live website.")}
