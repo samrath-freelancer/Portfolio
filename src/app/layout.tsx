@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
 
 import { CustomCursor } from "@/components/shared/Cursor";
@@ -39,10 +40,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <LanguageProvider>
             <ScrollProgress />
             <CustomCursor />
-            <Navbar />
+            <Suspense fallback={null}>
+              <Navbar />
+            </Suspense>
             <Toaster />
             <main className="flex-1">
-              <PageTransition>{children}</PageTransition>
+              <Suspense fallback={null}>
+                <PageTransition>{children}</PageTransition>
+              </Suspense>
             </main>
             <Footer />
             <FloatingActions />
