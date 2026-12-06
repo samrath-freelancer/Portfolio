@@ -45,6 +45,8 @@ Add real template screenshots to `public/templates/` (name them `personal-portfo
 Wire up email in `src/app/api/contact/route.ts` (Resend example included).
 
 ## Scripts
+Use Node.js 24. With nvm, run `nvm install` and `nvm use` from the repository root before running npm scripts or the Netlify CLI. The CLI uses the Node executable on your `PATH`, not the version in `netlify.toml`, to start up.
+
 ```bash
 npm run dev      # http://localhost:3000
 npm run build    # production build
