@@ -10,26 +10,25 @@ import { templates } from "@/data/templates";
 
 export function Templates() {
   return (
-    <section id="templates" className="scroll-mt-24 py-24 sm:py-32">
+    <section id="templates" className="scroll-mt-24 py-24 sm:py-32 relative overflow-hidden">
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute top-0 left-1/4 w-[800px] h-[800px] rounded-full bg-primary/10 blur-[200px] -translate-x-1/2 -translate-y-1/3" />
+        <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] rounded-full bg-accent/10 blur-[160px] translate-y-1/3" />
+      </div>
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal>
           <SectionHeading
             eyebrow="Templates"
-            title={
-              <>
-                Website <span className="gradient-animated">templates</span>
-              </>
-            }
+            title={<>Website <span className="gradient-animated">templates</span></>}
             description="Simple, clean website templates I can build for you. Image + text focused — fast and focused."
           />
         </Reveal>
 
-        <div className="mt-20">
-          {/* Bento Grid */}
+        <div className="mt-24">
           <div className="grid gap-8 md:grid-cols-4 lg:grid-cols-6">
-            {/* Featured Large Card */}
             <div className="md:col-span-2 lg:col-span-3 row-span-2">
-              <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-[var(--border)]/80 bg-card/55 transition-all duration-300 hover:border-accent/45 hover:bg-card/80 hover:shadow-xl hover:shadow-black/10">
+              <article className="group relative rounded-3xl overflow-hidden border border-[var(--border)]/60 bg-card/30 backdrop-blur transition-all duration-700 hover:border-accent/60 hover:bg-card/50 hover:shadow-2xl hover:shadow-accent/10 h-full flex flex-col">
                 <div className="relative h-[500px] bg-muted/30 gradient-border flex items-center justify-center overflow-hidden">
                   <Image
                     src={templates[0].image}
@@ -38,52 +37,57 @@ export function Templates() {
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover group-hover:scale-110 transition-transform duration-1000 ease-out"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                </div>
-                <div className="p-8 flex-1 flex flex-col">
-                  <div className="flex items-center gap-2 mb-4">
-                    <Badge variant="secondary" className="px-2 py-1 text-[10px]">Featured</Badge>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                  <div className="absolute bottom-6 left-6 z-10">
+                    <Badge variant="secondary" className="px-3 py-1 text-xs">Featured</Badge>
                     <span className="text-xs font-medium text-muted-foreground">Personal Portfolio</span>
                   </div>
+                </div>
+                <div className="p-8 flex-1 flex flex-col">
                   <h3 className="text-3xl font-bold text-foreground tracking-tight mb-4">{templates[0].title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-8 flex-1">{templates[0].description}</p>
-                  <Link
+                  <LinkButton
                     href="/contact"
-                    className="inline-flex w-full items-center justify-center rounded-xl border border-[var(--border)] px-6 py-4 text-sm font-medium transition-colors duration-200 hover:border-accent/60 hover:bg-accent/10 hover:text-accent"
+                    className="w-full inline-flex items-center justify-center rounded-xl border border-[var(--border)] px-6 py-4 text-sm font-medium transition-all duration-300 hover:bg-accent hover:text-accent hover:border-accent hover:shadow-lg hover:shadow-accent/10 group-hover:scale-[1.02]"
                   >
                     Use this template <span className="ml-2 text-xs">→</span>
-                  </Link>
+                  </LinkButton>
                 </div>
               </article>
             </div>
 
-            {/* Regular Cards */}
-            {templates.slice(1).map((t) => (
-              <div key={t.slug} className="md:col-span-2 lg:col-span-3">
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-[var(--border)]/80 bg-card/55 transition-all duration-300 hover:border-accent/45 hover:bg-card/80 hover:shadow-xl hover:shadow-black/10">
-                  <div className="relative h-[300px] bg-muted/30 gradient-border overflow-hidden">
-                    <Image
-                      src={t.image}
-                      alt={t.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                  </div>
-                  <div className="p-6 flex-1 flex flex-col">
-                    <h3 className="text-xl font-bold text-foreground tracking-tight mb-3">{t.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-6 flex-1">{t.description}</p>
-                    <Link
-                      href="/contact"
-                      className="inline-flex w-full items-center justify-center rounded-xl border border-[var(--border)] px-4 py-3 text-xs font-medium transition-colors duration-200 hover:border-accent/60 hover:bg-accent/10 hover:text-accent"
-                    >
-                      Use this template <span className="ml-1 text-[10px]">→</span>
-                    </Link>
-                  </div>
-                </article>
-              </div>
-            ))}
+            {templates.slice(1).map((t, i) => {
+              const colSpan = i === 1 ? "row-span-2" : "";
+              const height = i === 1 ? "400px" : "300px";
+              const mdColSpan = "md:col-span-2";
+              const lgColSpan = "lg:col-span-3";
+              return (
+                <div key={t.slug} className={`${mdColSpan} ${lgColSpan} ${colSpan}`}>
+                  <article className="group relative rounded-3xl overflow-hidden border border-[var(--border)]/60 bg-card/30 backdrop-blur transition-all duration-700 hover:border-accent/60 hover:bg-card/50 hover:shadow-2xl hover:shadow-accent/10 h-full flex flex-col">
+                    <div className={`relative h-[${height}] bg-muted/30 gradient-border overflow-hidden`}>
+                      <Image
+                        src={t.image}
+                        alt={t.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                    </div>
+                    <div className="p-6 flex-1 flex flex-col">
+                      <h3 className="text-xl font-bold text-foreground tracking-tight mb-3">{t.title}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed mb-6 flex-1">{t.description}</p>
+                      <Link
+                        href="/contact"
+                        className="inline-flex items-center justify-center w-full rounded-xl border border-[var(--border)] px-4 py-3 text-xs font-medium transition-all duration-300 hover:bg-accent hover:text-accent hover:border-accent"
+                      >
+                        Use this template <span className="ml-1 text-[10px]">→</span>
+                      </Link>
+                    </div>
+                  </article>
+                </div>
+              );
+            })}
           </div>
         </div>
 

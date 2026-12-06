@@ -6,6 +6,7 @@ type SectionHeadingProps = {
   description?: ReactNode;
   align?: "left" | "center";
   className?: string;
+  gradientTitle?: boolean;
 };
 
 export function SectionHeading({
@@ -14,6 +15,7 @@ export function SectionHeading({
   description,
   align = "left",
   className = "",
+  gradientTitle = true,
 }: SectionHeadingProps) {
   const alignCls = align === "center" ? "text-center mx-auto" : "text-left";
   return (
@@ -24,9 +26,11 @@ export function SectionHeading({
           {eyebrow}
         </p>
       )}
-      <h2 className="text-3xl font-semibold leading-[1.08] tracking-[-0.04em] sm:text-4xl lg:text-5xl">{title}</h2>
+      <h2 className={`text-4xl font-bold leading-[1.05] tracking-[-0.04em] sm:text-5xl lg:text-6xl ${gradientTitle ? "gradient-animated text-shadow" : "text-foreground"}`}>
+        {title}
+      </h2>
       {description && (
-        <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">{description}</p>
+        <p className="mt-6 text-lg leading-relaxed text-muted-foreground sm:text-xl max-w-[45rem] mx-auto">{description}</p>
       )}
     </div>
   );

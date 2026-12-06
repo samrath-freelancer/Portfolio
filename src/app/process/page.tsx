@@ -18,40 +18,38 @@ export default function ProcessPage() {
             <Reveal>
               <SectionHeading
                 eyebrow="Process"
-                title="How we work together"
+                title={<>How we <span className="gradient-animated">work together</span></>}
                 description="Four simple steps from idea to live website."
               />
             </Reveal>
 
             <div className="mt-20 relative">
-              <div className="absolute top-24 bottom-24 left-1/2 w-[2px] bg-[var(--border)]/40" />
-              <div className="relative z-10 flex flex-col lg:flex-row gap-16">
-                <RevealStagger>
-                  {processSteps.map((step, i) => (
-                    <div key={step.step} className="relative">
-                      <div className="flex items-start gap-4">
-                        <div className="relative z-10 flex size-12 items-center justify-center rounded-full border border-accent bg-accent text-accent-foreground font-bold text-lg shadow-[0_0_20px_oklch(var(--accent)/0.4)]">
-                          {step.step}
-                        </div>
-                        <div>
-                          <h3 className="text-xl font-bold text-foreground">{step.title}</h3>
-                          <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                            {step.description}
-                          </p>
-                          <div className="mt-4">
-                            <p className="text-xs font-medium text-accent uppercase tracking-wider mb-1">
-                              You provide:
-                            </p>
-                            <p className="text-sm text-muted-foreground">{step.youProvide}</p>
+              {/* Alternating timeline - more dynamic */}
+              <div className="relative">
+                <div className="absolute top-0 bottom-0 left-1/2 w-[3px] bg-[var(--border)]/40" />
+                <div className="relative z-10 flex flex-col lg:flex-row gap-16">
+                  <RevealStagger>
+                    {processSteps.map((step, i) => (
+                      <div key={step.step} className={`relative ${i % 2 === 0 ? "ml-auto" : "mr-auto"} lg:ml-0 lg:mr-0 w-full max-w-[300px]`}>
+                        <div className="flex items-start gap-4">
+                          <div className="relative z-10 flex size-12 items-center justify-center rounded-full border border-accent bg-accent text-accent-foreground font-bold text-lg shadow-[0_0_20px_oklch(var(--accent)/0.4)]">
+                            {step.step}
+                          </div>
+                          <div>
+                            <h3 className="text-xl font-bold text-foreground">{step.title}</h3>
+                            <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{step.description}</p>
+                            <div className="mt-4">
+                              <p className="text-xs font-medium text-accent uppercase tracking-wider mb-1">You provide:</p>
+                              <p className="text-sm text-muted-foreground">{step.youProvide}</p>
+                            </div>
                           </div>
                         </div>
+                        {/* Connector line */}
+                        <div className="absolute top-6 bottom-6 left-1/2 w-[3px] bg-[var(--border)]/40 lg:hidden" />
                       </div>
-                      {i < processSteps.length - 1 && (
-                        <div className="absolute -left-px top-12 bottom-12 w-[2px] bg-[var(--border)]/40" />
-                      )}
-                    </div>
-                  ))}
-                </RevealStagger>
+                    ))}
+                  </RevealStagger>
+                </div>
               </div>
             </div>
           </div>

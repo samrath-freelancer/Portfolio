@@ -12,7 +12,7 @@ export function PricingPackages() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            <h2 className="text-5xl font-bold tracking-tight sm:text-6xl">
               Simple, fixed<span className="gradient-animated"> pricing</span>
             </h2>
             <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
@@ -27,11 +27,11 @@ export function PricingPackages() {
               <div key={pkg.name}>
                 <article className={`rounded-3xl border p-8 transition-all duration-300 h-full flex flex-col ${
                   pkg.featured
-                    ? "border-accent bg-accent/5 shadow-[0_0_40px_oklch(var(--accent)/0.2)]"
-                    : "border-[var(--border)]/60 bg-card/30 backdrop-blur hover:border-accent/40 hover:shadow-xl"
+                    ? "border-accent bg-accent/5 shadow-[0_0_50px_oklch(var(--accent)/0.3)] scale-105 -z-10"
+                    : "border-[var(--border)]/60 bg-card/30 backdrop-blur hover:border-accent/40 hover:shadow-xl relative z-0"
                 }`}>
                   {pkg.featured && (
-                    <div className="mb-4 flex items-center gap-2 rounded-full border border-accent/40 bg-accent/20 px-3 py-1 text-xs font-medium text-accent">
+                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-full border border-accent/40 bg-accent/20 px-3 py-1 text-xs font-medium text-accent">
                       <span className="w-2 h-2 rounded-full bg-accent" />
                       Most Popular
                     </div>

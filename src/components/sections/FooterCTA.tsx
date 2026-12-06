@@ -18,19 +18,11 @@ export function FooterCTA() {
           <p className="mt-6 text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
             I build fast, modern websites for small businesses — live in 7 days, fixed price.
           </p>
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="/contact"
-              className="rounded-xl bg-accent px-8 py-4 text-accent-foreground font-bold shadow-[0_0_20px_oklch(var(--accent)/0.4)] hover:bg-accent/90 transition-all"
-            >
+          <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link href="/contact" className="rounded-xl bg-accent px-9 py-4 text-accent-foreground font-bold shadow-[0_0_20px_oklch(var(--accent)/0.4)] hover:bg-accent/90 transition-all">
               Get a free quote
             </Link>
-            <Link
-              href={siteConfig.calLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-xl border border-[var(--border)]/60 bg-card px-8 py-4 text-sm font-medium text-foreground hover:border-accent/60 hover:text-accent transition-all"
-            >
+            <Link href={siteConfig.calLink} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-[var(--border)]/60 bg-card px-9 py-4 text-sm font-medium text-foreground hover:border-accent/60 hover:text-accent transition-all">
               Book a 15-min call
             </Link>
           </div>
