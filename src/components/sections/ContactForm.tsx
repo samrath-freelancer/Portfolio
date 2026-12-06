@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useEffect, useState } from "react";
+import { useForm, Controller, type Control, type FieldPath } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Button } from "@/components/ui/button";
@@ -9,14 +9,18 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ArrowRight, Send } from "lucide-react";
+import { ArrowRight, LoaderCircle, Send } from "lucide-react";
 import { toast } from "sonner";
 import { siteConfig } from "@/data/site";
+import { useLanguage } from "@/components/layout/LanguageProvider";
 
 const ContactSchema = z.object({
   name: z.string().min(2, "Please enter your name"),
   email: z.string().email("Invalid email address"),
+  phone: z.string().optional(),
   company: z.string().optional(),
+  role: z.string().optional(),
+  clientWebsite: z.string().optional(),
   budget: z.string().optional(),
   projectType: z.string().optional(),
   timeline: z.string().optional(),
@@ -34,17 +38,48 @@ const STEPS = [
 export function ContactForm() {
   const [step, setStep] = useState(0);
   const [submitted, setSubmitted] = useState(false);
+  const [emailDraftHref, setEmailDraftHref] = useState<string | null>(null);
+  const { t } = useLanguage();
 
   const {
     register,
     handleSubmit,
+    setValue,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<ContactValues>({
     resolver: zodResolver(ContactSchema),
-    defaultValues: { company: "", budget: "", projectType: "", timeline: "", message: "" },
+    defaultValues: {
+      phone: "",
+      company: "",
+      role: "",
+      clientWebsite: "",
+      budget: "",
+      projectType: "",
+      timeline: "",
+      message: "",
+    },
   });
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("source") !== "estimator" && params.get("source") !== "package") {
+      return;
+    }
+
+    const budget = params.get("budget");
+    const projectType = params.get("projectType");
+    const timeline = params.get("timeline");
+    const message = params.get("message");
+
+    if (budget) setValue("budget", budget);
+    if (projectType) setValue("projectType", projectType);
+    if (timeline) setValue("timeline", timeline);
+    if (message) setValue("message", message);
+  }, [setValue]);
+
   const onSubmit = async (data: ContactValues) => {
+    setEmailDraftHref(null);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -53,9 +88,28 @@ export function ContactForm() {
       });
       if (!res.ok) throw new Error("Failed to send");
       setSubmitted(true);
-      toast.success("Message sent", { description: "I'll reply within 12 hours." });
+      toast.success(t("Message sent"), { description: t("I'll reply within 12 hours.") });
     } catch {
-      toast.error("Failed to send", { description: `Email me directly at ${siteConfig.email}` });
+      const subject = encodeURIComponent(`Website enquiry from ${data.name}`);
+      const body = encodeURIComponent(
+        [
+          `Name: ${data.name}`,
+          `Email: ${data.email}`,
+          data.phone && `Phone: ${data.phone}`,
+          data.company && `Business: ${data.company}`,
+          data.role && `Role: ${data.role}`,
+          data.clientWebsite && `Website: ${data.clientWebsite}`,
+          data.budget && `Budget: ${data.budget}`,
+          data.projectType && `Project type: ${data.projectType}`,
+          data.timeline && `Timeline: ${data.timeline}`,
+          "",
+          data.message,
+        ]
+          .filter(Boolean)
+          .join("\n")
+      );
+      setEmailDraftHref(`mailto:${siteConfig.email}?subject=${subject}&body=${body}`);
+      toast.error(t("Failed to send"), { description: t("Email delivery is unavailable. Use the email draft below.") });
     }
   };
 
@@ -67,12 +121,12 @@ export function ContactForm() {
         <div className="w-16 h-16 rounded-full bg-emerald-500/20 flex items-center justify-center mx-auto mb-6">
           <Send className="w-8 h-8 text-emerald-500" />
         </div>
-        <h3 className="text-xl font-bold text-foreground mb-3">Message sent!</h3>
+        <h3 className="text-xl font-bold text-foreground mb-3">{t("Message sent!")}</h3>
         <p className="text-sm text-muted-foreground mb-8">
-          Thanks for reaching out. I&apos;ll get back to you within 12 hours.
+          {t("Thanks for reaching out. I'll get back to you within 12 hours.")}
         </p>
         <Button onClick={() => setSubmitted(false)} className="w-full">
-          Send another message
+          {t("Send another message")}
         </Button>
       </div>
     );
@@ -84,7 +138,7 @@ export function ContactForm() {
         <div className="flex justify-between text-xs font-medium text-muted-foreground mb-2">
           {STEPS.map((s, i) => (
             <span key={s.id} className={`transition-colors ${step >= i ? "text-accent font-semibold" : "text-muted-foreground"}`}>
-              {s.label}
+              {t(s.label)}
             </span>
           ))}
         </div>
@@ -98,17 +152,41 @@ export function ContactForm() {
           <>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field
-                label="Full name"
+                label={t("Full name")}
                 id="name"
                 {...register("name")}
                 error={errors.name?.message}
               />
               <Field
-                label="Email"
+                label={t("Email")}
                 id="email"
                 type="email"
                 {...register("email")}
                 error={errors.email?.message}
+              />
+              <Field
+                label={t("Phone number (optional)")}
+                id="phone"
+                type="tel"
+                autoComplete="tel"
+                {...register("phone")}
+              />
+              <Field
+                label={t("Company or business (optional)")}
+                id="company"
+                autoComplete="organization"
+                {...register("company")}
+              />
+              <Field
+                label={t("Your role (optional)")}
+                id="role"
+                autoComplete="organization-title"
+                {...register("role")}
+              />
+              <Field
+                label={t("Business website or social profile (optional)")}
+                id="clientWebsite"
+                {...register("clientWebsite")}
               />
             </div>
             <div className="flex justify-end">
@@ -117,7 +195,7 @@ export function ContactForm() {
                 onClick={() => setStep(1)}
                 className="rounded-full px-6 py-3 iron-glow"
               >
-                Next <ArrowRight className="ml-2 size-4" />
+                {t("Next")} <ArrowRight className="ml-2 size-4" />
               </Button>
             </div>
           </>
@@ -126,27 +204,25 @@ export function ContactForm() {
         {step === 1 && (
           <>
             <div className="space-y-4">
-              <Field
-                label="Company (optional)"
-                id="company"
-                {...register("company")}
-              />
               <FieldSelect
-                label="Budget range"
+                label={t("Budget range")}
                 id="budget"
-                {...register("budget")}
+                name="budget"
+                control={control}
                 options={["Under ₹15k", "₹15k–₹35k", "₹35k–₹60k", "₹60k+"]}
               />
               <FieldSelect
-                label="Project type"
+                label={t("Project type")}
                 id="projectType"
-                {...register("projectType")}
+                name="projectType"
+                control={control}
                 options={["Business website", "Landing page", "Redesign", "Custom"]}
               />
               <FieldSelect
-                label="Timeline"
+                label={t("Timeline")}
                 id="timeline"
-                {...register("timeline")}
+                name="timeline"
+                control={control}
                 options={["7 days (standard)", "3 days (rush)", "Flexible"]}
               />
             </div>
@@ -157,14 +233,14 @@ export function ContactForm() {
                 variant="outline"
                 className="rounded-full px-6 py-3"
               >
-                Back
+                {t("Back")}
               </Button>
               <Button
                 type="button"
                 onClick={() => setStep(2)}
                 className="rounded-full px-6 py-3 iron-glow"
               >
-                Next <ArrowRight className="ml-2 size-4" />
+                {t("Next")} <ArrowRight className="ml-2 size-4" />
               </Button>
             </div>
           </>
@@ -173,7 +249,7 @@ export function ContactForm() {
         {step === 2 && (
           <>
             <Field
-              label="Tell me about your project"
+              label={t("Tell me about your project")}
               id="message"
               as="textarea"
               rows={5}
@@ -186,9 +262,24 @@ export function ContactForm() {
                 disabled={isSubmitting}
                 className="w-full rounded-full py-4 iron-glow"
               >
-                {isSubmitting ? "Sending…" : "Send message"}
+                {isSubmitting ? (
+                  <>
+                    <LoaderCircle className="mr-2 size-4 animate-spin" />
+                    {t("Sending…")}
+                  </>
+                ) : (
+                  t("Send message")
+                )}
               </Button>
             </div>
+            {emailDraftHref && (
+              <p role="alert" className="mt-4 text-center text-sm text-destructive">
+                {t("Your message was not sent.")}{" "}
+                <a className="font-semibold underline underline-offset-4" href={emailDraftHref}>
+                  {t("Open a prefilled email")}
+                </a>
+              </p>
+            )}
             <div className="flex justify-center mt-4">
               <Button
                 type="button"
@@ -196,7 +287,7 @@ export function ContactForm() {
                 variant="ghost"
                 className="rounded-full px-6 py-3"
               >
-                Back
+                {t("Back")}
               </Button>
             </div>
           </>
@@ -244,30 +335,45 @@ function FieldSelect({
   label,
   id,
   options,
-  error,
-  ...props
+  name,
+  control,
 }: {
   label: string;
   id: string;
   options: string[];
-  error?: string;
-  [key: string]: unknown;
+  name: FieldPath<ContactValues>;
+  control: Control<ContactValues>;
 }) {
+  const { t } = useLanguage();
+
   return (
     <div className="space-y-2">
-      <Label htmlFor={id} className="text-sm font-medium text-foreground">{label}</Label>
-      <Select id={id} {...props}>
-        <SelectTrigger className="rounded-xl border border-[var(--border)] focus-visible:ring-1 focus-visible:ring-ring transition-all hover:border-accent/50">
-          <SelectValue placeholder="Select an option" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="">Select an option</SelectItem>
-          {options.map((o) => (
-            <SelectItem key={o} value={o}>{o}</SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-      {error && <p className="text-xs text-destructive">{error}</p>}
+      <Label htmlFor={id} className="text-sm font-medium text-foreground">{t(label)}</Label>
+      <Controller
+        control={control}
+        name={name}
+        render={({ field }) => (
+          <Select
+            id={id}
+            name={field.name}
+            value={field.value || null}
+            onValueChange={(value) => field.onChange(value ?? "")}
+          >
+            <SelectTrigger
+              ref={field.ref}
+              onBlur={field.onBlur}
+              className="rounded-xl border border-[var(--border)] focus-visible:ring-1 focus-visible:ring-ring transition-all hover:border-accent/50"
+            >
+              <SelectValue placeholder="Select an option" />
+            </SelectTrigger>
+            <SelectContent>
+              {options.map((option) => (
+                <SelectItem key={option} value={option}>{t(option)}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
+      />
     </div>
   );
 }

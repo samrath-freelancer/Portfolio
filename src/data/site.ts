@@ -5,10 +5,10 @@ export const siteConfig = {
   description:
     "I build fast, modern websites for small businesses and creators. Live in 7 days, fixed price. Mobile-first, free revisions, and a website that actually converts.",
   url: "https://santhoshk.dev",
-  email: "hello@santhoshk.dev",
+  email: "samrath.freelancer@gmail.com",
   location: "India",
   availability: "Available for new projects",
-  whatsapp: "+91XXXXXXXXXX",
+  whatsapp: "+91 9500488744",
   calLink: "https://calendly.com/santhoshk/15min",
   resumeUrl: "/resume.pdf",
   social: {
@@ -39,8 +39,6 @@ export const stack = [
   "Next.js",
   "Tailwind CSS",
   "TypeScript",
-  "Vercel",
-  "Resend",
   "Framer Motion",
 ];
 

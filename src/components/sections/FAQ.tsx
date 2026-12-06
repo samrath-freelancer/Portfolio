@@ -1,53 +1,41 @@
 "use client";
 
-import { useState } from "react";
 import { Reveal, RevealStagger } from "@/components/shared/Reveal";
 import { faq } from "@/data/site";
+import { useLanguage } from "@/components/layout/LanguageProvider";
 
 export function FAQ() {
-  const [open, setOpen] = useState<string | null>(null);
+  const { t } = useLanguage();
 
   return (
-    <section className="py-24 sm:py-32">
+    <section className="py-16 sm:py-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <Reveal>
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
-              Frequently<span className="gradient-animated"> asked</span>
+              {t("Frequently")}<span className="gradient-animated"> {t("asked")}</span>
             </h2>
           </div>
         </Reveal>
 
         <div className="space-y-4">
           <RevealStagger>
-            {faq.map((item) => {
-              const isOpen = open === item.q;
-              return (
-                <div
-                  key={item.q}
-                  onClick={() => setOpen(isOpen ? null : item.q)}
-                  className="rounded-xl border border-[var(--border)]/60 bg-card/30 p-5 hover:border-accent/40 transition-all duration-200 cursor-pointer"
-                >
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-base font-medium text-foreground">{item.q}</h3>
-                    <span
-                      className={`w-5 h-5 rounded-full border flex items-center justify-center text-xs transition-all duration-200 ${
-                        isOpen
-                          ? "border-accent bg-accent text-accent-foreground"
-                          : "border-[var(--border)] text-muted-foreground"
-                      }`}
-                    >
-                      {isOpen ? "✕" : "+"}
-                    </span>
-                  </div>
-                  {isOpen && (
-                    <div className="mt-4 text-sm text-muted-foreground leading-relaxed">
-                      {item.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+            {faq.map((item) => (
+              <details
+                key={item.q}
+                className="group rounded-xl border border-[var(--border)]/60 bg-card/30 p-5 transition-colors hover:border-accent/40"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                  <h3 className="text-base font-medium text-foreground">{t(item.q)}</h3>
+                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full border border-[var(--border)] text-xs text-muted-foreground transition-all duration-200 group-open:border-accent group-open:bg-accent group-open:text-accent-foreground">
+                    <span className="transition-transform group-open:rotate-45">+</span>
+                  </span>
+                </summary>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                  {t(item.a)}
+                </p>
+              </details>
+            ))}
           </RevealStagger>
         </div>
       </div>

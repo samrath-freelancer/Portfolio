@@ -6,15 +6,24 @@ export function CustomCursor() {
   useEffect(() => {
     if (typeof document === "undefined" || typeof window === "undefined") return;
 
+    const pointerQuery = window.matchMedia(
+      "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+    );
+    if (!pointerQuery.matches) return;
+
+    const cursor = document.createElement("div");
+    const ring = document.createElement("div");
     const dot = document.createElement("div");
-    const outline = document.createElement("div");
-
-    dot.className = "cursor-dot";
-    outline.className = "cursor-outline";
-
-    document.body.appendChild(dot);
-    document.body.appendChild(outline);
-    document.body.style.cursor = "none";
+    cursor.className = "custom-cursor";
+    ring.className = "custom-cursor__ring";
+    dot.className = "custom-cursor__dot";
+    cursor.append(ring, dot);
+    document.body.appendChild(cursor);
+    let previousCursor = document.body.style.cursor;
+    if (previousCursor === "none") {
+      document.body.style.cursor = "";
+      previousCursor = "";
+    }
 
     let mouseX = 0;
     let mouseY = 0;
@@ -24,54 +33,50 @@ export function CustomCursor() {
     const handleMouseMove = (e: MouseEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
+      cursor.classList.add("is-visible");
+      document.body.style.cursor = "none";
     };
 
     const animate = () => {
-      if (dot) {
-        dot.style.left = `${mouseX}px`;
-        dot.style.top = `${mouseY}px`;
-      }
+      cursor.style.left = `${mouseX}px`;
+      cursor.style.top = `${mouseY}px`;
 
       outlineX += (mouseX - outlineX) * 0.15;
       outlineY += (mouseY - outlineY) * 0.15;
+      ring.style.transform = `translate(${outlineX - mouseX}px, ${outlineY - mouseY}px)`;
 
-      if (outline) {
-        outline.style.left = `${outlineX}px`;
-        outline.style.top = `${outlineY}px`;
-      }
-
-      requestAnimationFrame(animate);
+      animationFrame = requestAnimationFrame(animate);
     };
 
+    let animationFrame = requestAnimationFrame(animate);
     document.addEventListener("mousemove", handleMouseMove);
-    animate();
 
     const handleMouseOver = (e: Event) => {
       const target = e.target as HTMLElement;
       if (target.closest("a, button, [role='button'], input, select, textarea, label")) {
-        outline.classList.add("hovered");
-        dot.style.transform = "scale(2)";
-        dot.style.backgroundColor = "oklch(var(--accent-foreground))";
+        cursor.classList.add("is-hovered");
       }
     };
 
     const handleMouseOut = () => {
-      outline.classList.remove("hovered");
-      dot.style.transform = "scale(1)";
-      dot.style.backgroundColor = "oklch(var(--accent))";
+      cursor.classList.remove("is-hovered");
+    };
+
+    const handleMouseLeave = () => {
+      cursor.classList.remove("is-visible");
+      document.body.style.cursor = previousCursor;
     };
 
     document.addEventListener("mouseover", handleMouseOver, true);
     document.addEventListener("mouseout", handleMouseOut, true);
+    document.addEventListener("mouseleave", handleMouseLeave);
 
     const handleMouseDown = () => {
       dot.style.transform = "scale(1.5)";
-      dot.style.backgroundColor = "oklch(var(--primary))";
     };
 
     const handleMouseUp = () => {
       dot.style.transform = "scale(1)";
-      dot.style.backgroundColor = "oklch(var(--accent))";
     };
 
     document.addEventListener("mousedown", handleMouseDown);
@@ -81,11 +86,12 @@ export function CustomCursor() {
       document.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseover", handleMouseOver, true);
       document.removeEventListener("mouseout", handleMouseOut, true);
+      document.removeEventListener("mouseleave", handleMouseLeave);
       document.removeEventListener("mousedown", handleMouseDown);
       document.removeEventListener("mouseup", handleMouseUp);
-      document.body.style.cursor = "";
-      if (dot.parentNode) dot.parentNode.removeChild(dot);
-      if (outline.parentNode) outline.parentNode.removeChild(outline);
+      cancelAnimationFrame(animationFrame);
+      document.body.style.cursor = previousCursor;
+      cursor.remove();
     };
   }, []);
 

@@ -1,12 +1,8 @@
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
 import { LinkButton } from "@/components/shared/LinkButton";
 
 export default function NotFound() {
   return (
-    <div className="flex flex-col flex-1">
-      <Navbar />
-      <main className="flex-1">
+    <>
         <section className="mx-auto max-w-6xl px-4 py-24 sm:px-6 text-center">
           <h1 className="text-6xl font-bold tracking-tight text-shadow">404</h1>
           <p className="mt-4 text-xl text-muted-foreground">Page not found.</p>
@@ -19,8 +15,6 @@ export default function NotFound() {
             </LinkButton>
           </div>
         </section>
-      </main>
-      <Footer />
-    </div>
+    </>
   );
 }

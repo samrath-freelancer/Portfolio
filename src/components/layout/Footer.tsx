@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { GitBranch, X, Mail } from "lucide-react";
 import { siteConfig } from "@/data/site";
+import { CopyButton } from "@/components/shared/CopyButton";
+import { useLanguage } from "./LanguageProvider";
 
 export function Footer() {
+  const { t } = useLanguage();
   const year = 2026;
   return (
     <footer className="border-t border-[var(--border)]/60 bg-background">
@@ -12,30 +15,39 @@ export function Footer() {
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="text-lg font-bold tracking-tight">{siteConfig.name}</p>
-            <p className="mt-1 text-sm text-muted-foreground">{siteConfig.title}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{t(siteConfig.title)}</p>
           </div>
           <div className="flex items-center gap-2">
-            <SocialLink href={siteConfig.social.github} label="GitHub" icon={<GitBranch className="size-4" />} />
-            <SocialLink href={siteConfig.social.twitter} label="X / Twitter" icon={<X className="size-4" />} />
-            <SocialLink href={`mailto:${siteConfig.email}`} label="Email" icon={<Mail className="size-4" />} />
+            <div className="flex items-center gap-1">
+              <SocialLink href={siteConfig.social.github} label="GitHub" icon={<GitBranch className="size-4" />} />
+              <CopyButton value={siteConfig.social.github} label="GitHub link" />
+            </div>
+            <div className="flex items-center gap-1">
+              <SocialLink href={siteConfig.social.twitter} label="X / Twitter" icon={<X className="size-4" />} />
+              <CopyButton value={siteConfig.social.twitter} label="X profile link" />
+            </div>
+            <div className="flex items-center gap-1">
+              <SocialLink href={`mailto:${siteConfig.email}`} label="Email" icon={<Mail className="size-4" />} />
+              <CopyButton value={siteConfig.email} label="email address" />
+            </div>
           </div>
         </div>
 
         <div className="mt-8 flex flex-col gap-4 border-t border-[var(--border)]/60 pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} {siteConfig.name}. All rights reserved.</p>
+          <p>© {year} {siteConfig.name}. {t("All rights reserved.")}</p>
           <div className="flex gap-8">
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/" className="hover:text-foreground">Home</Link>
-              <Link href="/services" className="hover:text-foreground">Services</Link>
-              <Link href="/work" className="hover:text-foreground">Work</Link>
-              <Link href="/pricing" className="hover:text-foreground">Pricing</Link>
-              <Link href="/process" className="hover:text-foreground">Process</Link>
-              <Link href="/about" className="hover:text-foreground">About</Link>
-              <Link href="/contact" className="hover:text-foreground">Contact</Link>
+              <Link href="/" className="hover:text-foreground">{t("Home")}</Link>
+              <Link href="/services" className="hover:text-foreground">{t("Services")}</Link>
+              <Link href="/work" className="hover:text-foreground">{t("Work")}</Link>
+              <Link href="/pricing" className="hover:text-foreground">{t("Pricing")}</Link>
+              <Link href="/process" className="hover:text-foreground">{t("Process")}</Link>
+              <Link href="/about" className="hover:text-foreground">{t("About")}</Link>
+              <Link href="/contact" className="hover:text-foreground">{t("Contact")}</Link>
             </div>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
-              <Link href="/terms" className="hover:text-foreground">Terms</Link>
+              <Link href="/privacy" className="hover:text-foreground">{t("Privacy")}</Link>
+              <Link href="/terms" className="hover:text-foreground">{t("Terms")}</Link>
             </div>
           </div>
         </div>

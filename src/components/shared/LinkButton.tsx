@@ -11,6 +11,7 @@ type LinkButtonProps = {
   className?: string;
   children: React.ReactNode;
   target?: string;
+  "aria-label"?: string;
 };
 
 export function LinkButton({
@@ -20,12 +21,14 @@ export function LinkButton({
   className = "",
   children,
   target = "_self",
+  "aria-label": ariaLabel,
 }: LinkButtonProps) {
   return (
     <Link
       href={href}
       target={target === "_self" ? undefined : target}
       rel={target === "_blank" ? "noopener noreferrer" : undefined}
+      aria-label={ariaLabel}
       className={cn(buttonVariants({ variant, size }), className)}
     >
       {children}

@@ -7,8 +7,11 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { LinkButton } from "@/components/shared/LinkButton";
 import { Badge } from "@/components/ui/badge";
 import { templates } from "@/data/templates";
+import { useLanguage } from "@/components/layout/LanguageProvider";
 
 export function Templates() {
+  const { t } = useLanguage();
+
   return (
     <section id="templates" className="scroll-mt-24 py-24 sm:py-32 relative overflow-hidden">
       <div className="absolute inset-0 -z-10">
@@ -19,9 +22,9 @@ export function Templates() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal>
           <SectionHeading
-            eyebrow="Templates"
-            title={<>Website <span className="gradient-animated">templates</span></>}
-            description="Simple, clean website templates I can build for you. Image + text focused — fast and focused."
+            eyebrow={t("Templates")}
+            title={<>{t("Website")} <span className="gradient-animated">{t("templates")}</span></>}
+            description={t("Simple, clean website templates I can build for you. Image + text focused — fast and focused.")}
           />
         </Reveal>
 
@@ -39,35 +42,35 @@ export function Templates() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   <div className="absolute bottom-6 left-6 z-10">
-                    <Badge variant="secondary" className="px-3 py-1 text-xs">Featured</Badge>
-                    <span className="text-xs font-medium text-muted-foreground">Personal Portfolio</span>
+                    <Badge variant="secondary" className="px-3 py-1 text-xs">{t("Featured")}</Badge>
+                    <span className="text-xs font-medium text-muted-foreground">{t("Personal Portfolio")}</span>
                   </div>
                 </div>
                 <div className="p-8 flex-1 flex flex-col">
-                  <h3 className="text-3xl font-bold text-foreground tracking-tight mb-4">{templates[0].title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-8 flex-1">{templates[0].description}</p>
+                  <h3 className="text-3xl font-bold text-foreground tracking-tight mb-4">{t(templates[0].title)}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-8 flex-1">{t(templates[0].description)}</p>
                   <LinkButton
                     href="/contact"
                     className="w-full inline-flex items-center justify-center rounded-xl border border-[var(--border)] px-6 py-4 text-sm font-medium transition-all duration-300 hover:bg-accent hover:text-accent hover:border-accent hover:shadow-lg hover:shadow-accent/10 group-hover:scale-[1.02]"
                   >
-                    Use this template <span className="ml-2 text-xs">→</span>
+                    {t("Use this template")} <span className="ml-2 text-xs">→</span>
                   </LinkButton>
                 </div>
               </article>
             </div>
 
-            {templates.slice(1).map((t, i) => {
+            {templates.slice(1).map((template, i) => {
               const colSpan = i === 1 ? "row-span-2" : "";
-              const height = i === 1 ? "400px" : "300px";
+              const heightClass = i === 1 ? "h-[400px]" : "h-[300px]";
               const mdColSpan = "md:col-span-2";
               const lgColSpan = "lg:col-span-3";
               return (
-                <div key={t.slug} className={`${mdColSpan} ${lgColSpan} ${colSpan}`}>
+                <div key={template.slug} className={`${mdColSpan} ${lgColSpan} ${colSpan}`}>
                   <article className="group relative rounded-3xl overflow-hidden border border-[var(--border)]/60 bg-card/30 backdrop-blur transition-all duration-700 hover:border-accent/60 hover:bg-card/50 hover:shadow-2xl hover:shadow-accent/10 h-full flex flex-col">
-                    <div className={`relative h-[${height}] bg-muted/30 gradient-border overflow-hidden`}>
+                    <div className={`relative ${heightClass} bg-muted/30 gradient-border overflow-hidden`}>
                       <Image
-                        src={t.image}
-                        alt={t.title}
+                        src={template.image}
+                        alt={t(template.title)}
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
                         className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
@@ -75,13 +78,13 @@ export function Templates() {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
                     </div>
                     <div className="p-6 flex-1 flex flex-col">
-                      <h3 className="text-xl font-bold text-foreground tracking-tight mb-3">{t.title}</h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed mb-6 flex-1">{t.description}</p>
+                      <h3 className="text-xl font-bold text-foreground tracking-tight mb-3">{t(template.title)}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed mb-6 flex-1">{t(template.description)}</p>
                       <Link
                         href="/contact"
                         className="inline-flex items-center justify-center w-full rounded-xl border border-[var(--border)] px-4 py-3 text-xs font-medium transition-all duration-300 hover:bg-accent hover:text-accent hover:border-accent"
                       >
-                        Use this template <span className="ml-1 text-[10px]">→</span>
+                        {t("Use this template")} <span className="ml-1 text-[10px]">→</span>
                       </Link>
                     </div>
                   </article>
@@ -94,10 +97,10 @@ export function Templates() {
         <Reveal delay={0.3}>
           <div className="mt-24 text-center">
             <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
-              Don&apos;t see what you need? Tell me about your idea and I&apos;ll build something custom for you.
+              {t("Don't see what you need? Tell me about your idea and I'll build something custom for you.")}
             </p>
             <LinkButton href="/contact" size="lg" className="rounded-full px-8 py-4 iron-glow">
-              Start a project
+              {t("Start a project")}
             </LinkButton>
           </div>
         </Reveal>

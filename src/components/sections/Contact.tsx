@@ -89,7 +89,7 @@ export function Contact() {
             <Reveal delay={0.1}>
               <div className="mt-16 space-y-10">
                 <ContactInfo icon={<Mail className="size-5" />} title="Email" value={`mailto:${siteConfig.email}`} text={siteConfig.email} />
-                <ContactInfo icon={<Phone className="size-5" />} title="Phone / WhatsApp" value={`https://wa.me/${siteConfig.whatsapp.replace(/\D/g, "")}`} text={siteConfig.whatsapp} />
+                {siteConfig.whatsapp && <ContactInfo icon={<Phone className="size-5" />} title="Phone / WhatsApp" value={`https://wa.me/${siteConfig.whatsapp.replace(/\D/g, "")}`} text={siteConfig.whatsapp} />}
                 <ContactInfo icon={<MapPin className="size-5" />} title="Location" value={siteConfig.location} text={siteConfig.location} />
                 <ContactInfo icon={<Clock className="size-5" />} title="Response time" value="#" text="Within 12 hours" />
               </div>
@@ -103,9 +103,11 @@ export function Contact() {
                 <LinkButton href={siteConfig.social.linkedin} variant="ghost" size="icon" className="rounded-full" target="_blank">
                   <span className="size-5">💼</span>
                 </LinkButton>
-                <LinkButton href={`https://wa.me/${siteConfig.whatsapp.replace(/\D/g, "")}`} variant="ghost" size="icon" className="rounded-full" target="_blank">
-                  <span className="size-5">💬</span>
-                </LinkButton>
+                {siteConfig.whatsapp && (
+                  <LinkButton href={`https://wa.me/${siteConfig.whatsapp.replace(/\D/g, "")}`} variant="ghost" size="icon" className="rounded-full" target="_blank">
+                    <span className="size-5">💬</span>
+                  </LinkButton>
+                )}
               </div>
             </Reveal>
           </div>

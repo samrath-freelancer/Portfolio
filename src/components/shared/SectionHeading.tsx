@@ -26,7 +26,7 @@ export function SectionHeading({
           {eyebrow}
         </p>
       )}
-      <h2 className={`text-4xl font-bold leading-[1.05] tracking-[-0.04em] sm:text-5xl lg:text-6xl ${gradientTitle ? "gradient-animated text-shadow" : "text-foreground"}`}>
+      <h2 className={`text-4xl font-bold leading-[1.05] tracking-tighter sm:text-5xl lg:text-6xl ${gradientTitle ? "gradient-animated text-shadow" : "text-foreground"}`}>
         {title}
       </h2>
       {description && (

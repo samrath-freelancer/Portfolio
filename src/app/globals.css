@@ -157,6 +157,8 @@
     @apply border-[var(--border)] outline-[var(--ring)]/50;
   }
 
+
+
   body {
     @apply bg-background text-foreground antialiased;
   }
@@ -353,6 +355,8 @@
 .custom-cursor {
   display: none;
   position: fixed;
+  width: 5px;
+  height: 5px;
   transform: translate(-50%, -50%);
   z-index: 9999;
   pointer-events: none;
@@ -366,8 +370,8 @@
 
 .custom-cursor__ring {
   position: absolute;
-  inset: -18px;
-  border: 2px solid var(--accent);
+  inset: -11px;
+  border: 1.5px solid var(--accent);
   border-radius: 9999px;
   background: color-mix(in oklab, var(--background) 18%, transparent);
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--background) 75%, transparent),
@@ -378,14 +382,14 @@
 
 .custom-cursor__dot {
   position: absolute;
-  inset: -3px;
+  inset: -2px;
   border-radius: 9999px;
   background: var(--accent);
   box-shadow: 0 0 12px color-mix(in oklab, var(--accent) 65%, transparent);
 }
 
 .custom-cursor.is-hovered .custom-cursor__ring {
-  inset: -25px;
+  inset: -15px;
   background: color-mix(in oklab, var(--accent) 18%, transparent);
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--background) 70%, transparent),
     0 0 30px color-mix(in oklab, var(--accent) 70%, transparent);
